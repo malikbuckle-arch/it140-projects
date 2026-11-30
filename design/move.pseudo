@@ -1,25 +1,64 @@
+
 # Project One Move-Between-Rooms Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: conceptual support for M6; movement design for M7
-#
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
+# Game: Cyber Lockdown
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+START
 
-# TODO 2: Prompt for and receive the player's movement command.
+# TODO 1: Identify the information needed for movement.
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+SET current_room to "Lobby"
+SET inventory to empty list
+SET game_over to FALSE
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+# TODO 2: Prompt for the player's movement command.
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+WHILE game_over is FALSE
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+    OUTPUT "Current room: ", current_room
+    OUTPUT "Available exits: ", available_exits
+    OUTPUT "Enter a direction: North, South, East, or West"
+    INPUT direction
+
+    CONVERT direction to lowercase
+
+    # TODO 3: Validate the requested movement.
+
+    IF direction is in available_exits of current_room THEN
+
+        # TODO 4: Update the player's current room.
+
+        SET current_room to connected room in direction
+        OUTPUT "You have entered the ", current_room
+
+    ELSE
+
+        # TODO 5: Handle invalid movement.
+
+        OUTPUT "You can't go that way!"
+        OUTPUT "Available exits: ", available_exits
+        KEEP current_room unchanged
+
+    END IF
+
+    # TODO 6: Continue gameplay until the game ends.
+
+    IF current_room is "Control Room" THEN
+
+        IF inventory contains all six required items THEN
+            OUTPUT "You defeated the Phantom Hacker!"
+            OUTPUT "You win!"
+        ELSE
+            OUTPUT "You encountered the Phantom Hacker!"
+            OUTPUT "You did not collect all six items."
+            OUTPUT "Game Over!"
+        END IF
+
+        SET game_over to TRUE
+
+    ELSE
+        RETURN to main gameplay for the next command
+    END IF
+
+END WHILE
+
+END
