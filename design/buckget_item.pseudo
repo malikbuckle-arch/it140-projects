@@ -1,0 +1,56 @@
+
+# Project One Get-Item Pseudocode
+# Game: Cyber Lockdown
+
+START get_item
+
+    # TODO 1: Identify the information needed.
+
+    RECEIVE current_room
+    RECEIVE inventory
+    SET room_item to item located in current_room
+
+    # TODO 2: Prompt for the player's get-item command.
+
+    OUTPUT "Current room: ", current_room
+    OUTPUT "Inventory: ", inventory
+
+    IF room_item exists THEN
+        OUTPUT "You see a ", room_item
+    END IF
+
+    OUTPUT "Enter the item you want to collect:"
+    INPUT requested_item
+
+    # TODO 3: Validate the requested item.
+
+    IF room_item exists AND requested_item matches room_item THEN
+
+        # TODO 4: Handle a valid item request.
+
+        ADD room_item to inventory
+        OUTPUT "You collected the ", room_item
+        REMOVE room_item from current_room
+        OUTPUT "Inventory: ", inventory
+
+    ELSE
+
+        # TODO 5: Handle an invalid item request.
+
+        OUTPUT "You cannot collect that item."
+        OUTPUT "The requested item is not available in this room."
+        KEEP inventory unchanged
+
+    END IF
+
+    # TODO 6: Return to the main gameplay loop.
+
+    RETURN updated inventory and room information
+    CONTINUE main gameplay loop
+
+END get_item
+
+# References
+# IT 140 Project One Get-Item Pseudocode Template
+# Cyber Lockdown Storyboard and Game Map
+
