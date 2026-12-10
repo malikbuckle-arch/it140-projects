@@ -1,44 +1,37 @@
-"""Project Two starter for the student's text-based adventure game."""
+        show_status(current_room, inventory, rooms)
+        command = " ".join(input("Enter go <direction> or get <item name>: ").lower().split())
+        action, _, target = command.partition(" ")
+        room = rooms[current_room]
 
-# TODO: Add the full-name comment required by Project Two directions.
+        if action == "go":
+            if target not in directions:
+                print("Invalid direction. Choose north, south, east, or west.")
+            elif target not in room:
+                print("You cannot go that way. Try another direction.")
+            else:
+                current_room = room[target]
+        elif action == "get":
+            item = room.get("item")
+            if not target:
+                print("Enter the name of the item you want to collect.")
+            elif item is None:
+                print("There is no item to collect in this room.")
+            elif target == item.lower():
+                inventory.append(room.pop("item"))
+                print(f"You collected the {item}.")
+            else:
+                print("That item is not available in this room.")
+        else:
+            print("Invalid command. Enter go <direction> or get <item name>.")
 
+    # Entering the Control Room immediately decides the outcome.
+    show_status(current_room, inventory, rooms)
+    if len(inventory) == required_item_count:
+        print("You defeated the Phantom Hacker and restored the systems. You win!")
+    else:
+        print("The Phantom Hacker caught you before you collected all six items. Game over.")
 
-def show_instructions():
-    """Display the game objective and available commands."""
-    # TODO: Print instructions that match your game and commands.
-    pass
-
-
-def show_status(current_room, inventory, rooms):
-    """Display the player's current game status."""
-    # TODO: Show the current room.
-    # TODO: Show the current inventory.
-    # TODO: Show the current-room item when one is available.
-    pass
-
-
-def main():
-    """Run the main gameplay loop."""
-    # TODO: Create the full room/item dictionary from your Project One map.
-
-    # TODO: Set the player's starting room.
-
-    # TODO: Create the player's inventory.
-
-    # TODO: Call the instruction function at the appropriate time.
-
-    # TODO: Create the gameplay loop.
-    # Within the loop:
-    #   - Show player status.
-    #   - Prompt for the player's next command.
-    #   - Handle valid movement commands.
-    #   - Handle valid get-item commands.
-    #   - Validate invalid commands.
-    #   - Update room/inventory state when appropriate.
-    #   - Detect and display the required winning outcome.
-    #   - Detect and display the required losing outcome.
-    #   - End the loop when the player has won or lost.
-    pass
+    print("Thanks for playing Cyber Lockdown!")
 
 
 if __name__ == "__main__":
